@@ -1,33 +1,36 @@
 # Testing and acceptance — InvoicePilot
 
-Proposed plan; **no tests have been executed and no acceptance passed**.
+Status: **cases defined; execution not yet recorded**. Use approved synthetic customers/invoices and a payment-provider test account. Every case needs fixture, environment, provider mode, result, timestamp, reviewer and sanitized evidence.
 
-## Feature traceability
-| Test / requirement | Scenario | Expected evidence |
-|---|---|---|
-| AT-01 / F1 | Maintain freelancer customer and tax profile | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-02 / F2 | Create numbered invoices with client-confirmed tax configuration | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-03 / F3 | Render downloadable PDF and payment link | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-04 / F4 | Record received amount and user-entered TDS deduction | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
+## Feature acceptance cases
 
-## Domain-specific review
-- Verify the exact sequence `draft → issued → partially_paid → paid_or_void` on approved fixtures, including a rejected/failed branch; record actual transition guards in implementation tests.
-- Validate the entity relationships in ARCHITECTURE.md: deleting or editing one customer cannot corrupt related invoice records; archived records follow the agreed retention policy.
-- Review each product-specific constraint below with a named business owner, not only a developer:
-- Do not claim certified GST compliance or automatic TDS correctness.
-- E-invoicing applicability requires accountant review.
-- GST API access not assumed.
+| ID | Feature | Pass case | Fail case |
+|---|---|---|---|
+| IP-F1-P / IP-F1-F | Customer/tax profile | **Pass:** valid business/customer/GSTIN/tax config saves with an approved config version and can be used on a draft. | **Fail:** invalid GSTIN/config or missing required fields is rejected with field errors; unapproved config cannot be issued; anonymous/customer/cross-business access is denied. |
+| IP-F2-P / IP-F2-F | Numbered invoice | **Pass:** valid lines/approved tax config issue one unique number and an immutable snapshot with correct minor-unit totals/rounding. | **Fail:** invalid line/tax, numbering conflict or stale config leaves the invoice draft and consumes no number; worker/customer cannot issue; cross-business access is denied. |
+| IP-F3-P / IP-F3-F | PDF/payment link | **Pass:** the PDF matches the issued snapshot and the provider link has the correct amount/currency/reference. | **Fail:** render/provider failure leaves a retryable artifact/link and no false status; customer cannot alter invoice; anonymous access is denied; no card data touches the app. |
+| IP-F4-P / IP-F4-F | Receipt/TDS record | **Pass:** valid received amount and user-entered TDS reconcile under the approved rule and update partial/paid status with receipt/TDS evidence. | **Fail:** over-receipt, invalid/negative TDS, duplicate provider reference or failed save is rejected without changing the invoice; worker cannot enter TDS/void; customer cannot record receipts. |
 
-## Automated checks before release
-- Unit: validation boundaries, state guards, deterministic totals/rules and timezone-sensitive dates. Financial units must survive save/read/export without a 100x error.
-- Integration: DB constraints, provider sandbox request/response mapping, denied OAuth scope, timeout/rate limit and expired credentials. No mock-only “production ready” claim.
-- Retry/concurrency: resend one input/event twice, crash after persistence and retry, then prove no duplicate irreversible action. Test concurrent requests to a scarce slot/stock/ticket when applicable.
-- Access control: anonymous user denied on private routes; user A cannot read/update user B objects; operator access cannot disclose secrets. Worker-only configuration permissions tested instead of irrelevant signup tests.
-- Abuse: oversize/malformed upload, injected HTML/script, prompt injection for AI paths, invalid webhook signature and unsafe URLs where those surfaces exist.
-- End-to-end: approved fixture through F1–F4 to final visible artifact/history; UI loading/empty/error/retry states and keyboard/mobile checks where UI exists.
+## State, money and reconciliation checks
 
-## Operational acceptance
-Deploy staging, run smoke test, restore backup into isolated storage/database and verify one representative record/artifact. Validate error notifications without posting private data. Record tested provider sandbox versus production clearly, with consent for any production test transaction.
+- Verify every transition in `PILOT_SPEC.md` §"State and action rules", including partial/full payment, void, failed PDF/link and duplicate callback.
+- Test minor-unit rounding, tax-inclusive/exclusive calculations, zero/negative lines if allowed, TDS boundary and a 100x minor-unit integrity check through PDF/receipt.
+- Replay the same provider callback and submit the same receipt twice; confirm one logical receipt and no double-counted paid amount.
+- Verify issued snapshot immutability and that void/credit behavior preserves numbering and receipt/TDS evidence.
+
+## Security and operational checks
+
+- Anonymous/customer cannot read profiles, other invoices, receipts or tax config; worker cannot change tax config/issue/void/enter TDS.
+- Provider callback signatures are verified; logs/exports exclude provider secrets and unapproved customer/tax fields.
+- Staging smoke, backup restore and one representative profile/invoice/PDF/payment/receipt verification are recorded before M3. Provider test versus live evidence is labelled.
 
 ## Release gate / evidence register
-No unresolved critical/high security or data-loss defects; business owner approves F1–F4 and exclusions. Record test ID, fixture, environment, result, timestamp, sanitized screenshot/log and reviewer in the actual handover. All current results are **NOT RUN**. Numeric load/accuracy targets require agreed representative samples; no benchmark is invented here.
+
+No unresolved critical/high security, money-reconciliation or data-loss defect is accepted. The accountant/client owner approves F1–F4, tax/numbering/TDS/void policy and exclusions. All current results are **NOT RUN**.
+
+| Evidence item | Required record |
+|---|---|
+| Test execution | Test ID, fixture ID, environment, provider mode, result, timestamp and reviewer |
+| Invoice evidence | Number, tax config version, line/total/rounding result and immutable snapshot |
+| Payment evidence | Provider reference, amount/currency, receipt/TDS reconciliation and duplicate-callback result |
+| Handover | Accepted limitations, retention owner and client signatory |

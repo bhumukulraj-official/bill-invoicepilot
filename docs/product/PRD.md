@@ -1,6 +1,6 @@
 # Product requirements — InvoicePilot
 
-Status: approved for build. Budget envelope: ₹27,000.
+Status: proposed for client confirmation. Budget envelope: ₹27,000. BRD, per-feature behavior and open decisions: `PILOT_SPEC.md`.
 
 ## Business problem
 Freelancers hire CA for ₹500/invoice. The original business claims are supplied assumptions, not independently validated market statistics.
@@ -27,12 +27,13 @@ Domain lifecycle proposal: `draft → issued → partially_paid → paid_or_void
 - For asynchronous actions, show queued/failed/retry state rather than an incorrect success message. No silent data loss or duplicate external action on a retried input.
 
 ## Dependencies and launch constraints
-- Do not claim certified GST compliance or automatic TDS correctness.
-- E-invoicing applicability requires accountant review.
-- GST API access not assumed.
+- Do not claim certified GST compliance, automatic TDS correctness/remittance or government IRN. TDS is user-entered and labelled unverified.
+- E-invoicing applicability requires accountant review. GST API access is not assumed.
+- The request's “auto TDS” wording is explicitly re-scoped to user-entered TDS with validation and receipt/TDS records, subject to client sign-off.
+- The client supplies tax rates/config and accountant approval, GSTIN checks, invoice numbering, PDF template, payment provider/link/webhook, TDS entry/rounding and void/receipt behavior (`PILOT_SPEC.md` §3).
 
 ## Non-functional baseline
-Use HTTPS, server-side secrets, least-privileged operator access, input limits and audit trails for important writes. UI must expose empty/loading/error states, keyboard-accessible controls and mobile-readable primary screens where a web UI is included. Baseline workload is one business and the explicit limits above, not an unlimited multi-tenant SaaS. Availability, response-time and recovery SLAs are not sold at this price.
+Use HTTPS, server-side secrets, least-privileged operator access, integer minor-unit money, input limits and audit trails for important writes. UI must expose empty/loading/error states, keyboard-accessible controls and mobile-readable primary screens. Baseline workload is one business and the explicit limits above, not an unlimited multi-tenant SaaS. Availability, response-time and recovery SLAs are not sold at this price.
 
 ## Decisions required before build
-Confirm actual client, user roles, permission matrix, sample inputs, provider eligibility, allowed data processing region, consent/retention policy, expected volume and acceptance signatory. Confirm whether original claims deferred by SCOPE.md need a separately priced phase.
+See `PILOT_SPEC.md` §3. IP-01 through IP-06 and IP-08 are unresolved build/acceptance blockers; IP-09 is a commercial gate. IP-07 records the proposed client re-scope from “auto TDS” to user-entered TDS at ₹27,000.

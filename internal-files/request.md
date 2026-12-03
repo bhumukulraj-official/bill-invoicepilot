@@ -16,6 +16,8 @@ Freelancers hire CA for ₹500/invoice. The original business claims are supplie
 ## Build concept
 GST-compliant invoices + auto TDS + payment links.
 
+**Delivery review (proposed, not client-approved):** the ₹27,000 pilot uses GST-configured invoices and user-entered TDS with payment links. Automatic TDS calculation/remittance is not included; it requires written client re-scope and an accountant-reviewed later phase.
+
 ## Requirements
 - **F1:** Maintain freelancer customer and tax profile.
 - **F2:** Create numbered invoices with client-confirmed tax configuration.
