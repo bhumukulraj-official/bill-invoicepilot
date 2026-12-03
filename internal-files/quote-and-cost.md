@@ -2,9 +2,9 @@
 
 Approved budget for build. No quote has been issued to a client, and no payment has been recorded.
 
-- Pilot label: single-business MVP
-- Total: ₹9,000
-- Total in paise for payment APIs: 900000
+- Pilot label: bounded pilot MVP
+- Total: ₹27,000
+- Total in paise for payment APIs: 2700000
 - Tax: unconfirmed. Treat the figure as the development amount only.
 - Client pays hosting, domains, AI usage, storage, SMS/WhatsApp, telephony, API subscriptions and payment transaction fees directly.
 
@@ -13,15 +13,15 @@ Quote line items on the studio API use rupees.
 
 | Work package | Rupees | Paise |
 |---|---:|---:|
-| Brief, prototype and provider feasibility | ₹1,800 | 180000 |
-| Implement the approved pilot workflow | ₹4,950 | 495000 |
-| Acceptance tests and defect corrections | ₹1,350 | 135000 |
-| Deployment instructions and handover | ₹900 | 90000 |
-| **Total** | **₹9,000** | **900000** |
+| Brief, prototype and provider feasibility | ₹5,400 | 540000 |
+| Implement the approved pilot workflow | ₹14,850 | 1485000 |
+| Acceptance tests and defect corrections | ₹4,050 | 405000 |
+| Deployment instructions and handover | ₹2,700 | 270000 |
+| **Total** | **₹27,000** | **2700000** |
 
 ## Payment schedule
-- Advance, on accepted quote: ₹4,500 (450000 paise)
-- Final, on the agreed review gate: ₹4,500 (450000 paise)
+- Advance, on accepted quote: ₹13,500 (1350000 paise)
+- Final, on the agreed review gate: ₹13,500 (1350000 paise)
 - Payments are separate from the M1–M3 delivery gates.
 
 ## Left out of this price

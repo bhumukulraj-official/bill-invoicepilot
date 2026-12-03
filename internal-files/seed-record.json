@@ -20,10 +20,10 @@
     "category": "webDevelopment",
     "currency": "INR",
     "budget": {
-      "proposedRupees": 9000,
-      "proposedPaise": 900000,
-      "minPaise": 900000,
-      "maxPaise": 900000,
+      "proposedRupees": 27000,
+      "proposedPaise": 2700000,
+      "minPaise": 2700000,
+      "maxPaise": 2700000,
       "flexible": false
     },
     "requirements": [
@@ -39,46 +39,46 @@
     "currency": "INR",
     "taxPercentage": null,
     "taxNote": "Tax treatment is unconfirmed. Hosting, domains, messaging, API fees and payment transaction fees are excluded and paid by the client.",
-    "totalRupees": 9000,
-    "totalPaise": 900000,
-    "pilotLabel": "single-business MVP",
+    "totalRupees": 27000,
+    "totalPaise": 2700000,
+    "pilotLabel": "bounded pilot MVP",
     "lineItems": [
       {
         "description": "Brief, prototype and provider feasibility",
         "quantity": 1,
-        "unitPriceRupees": 1800,
-        "unitPricePaise": 180000
+        "unitPriceRupees": 5400,
+        "unitPricePaise": 540000
       },
       {
         "description": "Implement the approved pilot workflow",
         "quantity": 1,
-        "unitPriceRupees": 4950,
-        "unitPricePaise": 495000
+        "unitPriceRupees": 14850,
+        "unitPricePaise": 1485000
       },
       {
         "description": "Acceptance tests and defect corrections",
         "quantity": 1,
-        "unitPriceRupees": 1350,
-        "unitPricePaise": 135000
+        "unitPriceRupees": 4050,
+        "unitPricePaise": 405000
       },
       {
         "description": "Deployment instructions and handover",
         "quantity": 1,
-        "unitPriceRupees": 900,
-        "unitPricePaise": 90000
+        "unitPriceRupees": 2700,
+        "unitPricePaise": 270000
       }
     ],
     "schedule": {
       "label": "50/50",
       "advance": {
         "when": "accepted quote/agreement",
-        "rupees": 4500,
-        "paise": 450000
+        "rupees": 13500,
+        "paise": 1350000
       },
       "final": {
         "when": "agreed final review gate",
-        "rupees": 4500,
-        "paise": 450000
+        "rupees": 13500,
+        "paise": 1350000
       }
     },
     "revisionsIncluded": null,

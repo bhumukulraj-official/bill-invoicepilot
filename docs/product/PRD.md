@@ -1,6 +1,6 @@
 # Product requirements — InvoicePilot
 
-Status: approved for build. Budget envelope: ₹9,000.
+Status: approved for build. Budget envelope: ₹27,000.
 
 ## Business problem
 Freelancers hire CA for ₹500/invoice. The original business claims are supplied assumptions, not independently validated market statistics.

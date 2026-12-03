@@ -23,8 +23,8 @@ GST-compliant invoices + auto TDS + payment links.
 - **F4:** Record received amount and user-entered TDS deduction.
 
 ## Budget the request would carry
-- Proposed: ₹9,000
-- Same amount in paise for `POST /requests`: 900000
+- Proposed: ₹27,000
+- Same amount in paise for `POST /requests`: 2700000
 - Currency: INR
 - Flexible: no, until a client negotiates
 - Deadline: not set
